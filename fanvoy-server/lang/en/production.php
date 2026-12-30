@@ -1,0 +1,76 @@
+<?php
+
+/** What `fanvoy:production-check` says. Names of settings, never the value of a secret. */
+return [
+    'levels' => ['pass' => 'PASS   ', 'warning' => 'WARNING', 'problem' => 'PROBLEM'],
+    'total' => ':problems problems, :warnings warnings, :passed passed.',
+    'not_seen' => 'This looks at the settings of this program only. The web server can run PHP with other settings, and nothing here sees the proxy, the firewall, the backups or the mail that arrives. docs/GOING-LIVE.md has the whole list.',
+
+    'checks' => [
+        'environment' => ['pass' => 'The server runs as a real one.', 'fix' => 'Set APP_ENV=production in .env.'],
+        'debug' => ['pass' => 'Error pages tell visitors nothing.', 'fix' => 'Set APP_DEBUG=false in .env, or error pages show the inside of the server to strangers.'],
+        'address' => ['pass' => 'APP_URL is a real address with https.', 'fix' => 'Set APP_URL in .env to the public address of this server, beginning with https://.'],
+        'proxies_refused' => ['pass' => 'TRUSTED_PROXIES holds nothing that must be refused.', 'fix' => 'These parts of TRUSTED_PROXIES are ignored: :entries. Write the exact addresses of the proxy, never "*", a name or a very wide range.'],
+        'proxies' => ['pass' => 'Only these proxies are believed about where a visitor comes from: :entries.', 'fix' => 'No proxy is trusted. That is right when visitors reach the web server directly. With a proxy in front, put its address in TRUSTED_PROXIES, or all visitors share one limit and photos do not open.'],
+        'cookies' => ['pass' => 'Cookies of the moderator pages travel over https only.', 'fix' => 'Set SESSION_SECURE_COOKIE=true, SESSION_HTTP_ONLY=true and SESSION_SAME_SITE=strict in .env.'],
+        'sessions' => ['pass' => 'Sessions are stored encrypted.', 'fix' => 'Set SESSION_ENCRYPT=true in .env.'],
+        'session_store' => ['pass' => 'A new password ends every session of a moderator.', 'fix' => 'Set SESSION_DRIVER=database in .env, or a new password does not sign a moderator out of /admin.'],
+        'admin_address' => ['pass' => 'ADMIN_SITE_URL is a real address with https.', 'fix' => 'Set ADMIN_SITE_URL in .env to the public address of the admin website, beginning with https://.'],
+        'log' => ['pass' => 'Errors are written to a log.', 'fix' => 'Set LOG_CHANNEL=daily in .env, or nobody can find out why something failed.'],
+        'log_level' => ['pass' => 'The log holds no notes for programmers.', 'fix' => 'Set LOG_LEVEL=warning in .env, so that the log stays small and tells less.'],
+
+        'app_key' => ['pass' => 'APP_KEY is complete.', 'fix' => 'Run "php artisan key:generate" once on the new server. Do not copy the key of the test server.'],
+        'suspension_key' => ['pass' => 'SUSPENSION_KEY is long enough. Keep a copy in a password manager and never change it.', 'fix' => 'Put a random text of at least :length characters in SUSPENSION_KEY before the first person signs up, and never change it afterwards.'],
+        'admin_site_key' => ['pass' => 'ADMIN_SITE_KEY is long enough.', 'fix' => 'Put a random text of at least :length characters in ADMIN_SITE_KEY, the same as in the .env of the admin website, or one stranger can lock every moderator out for a while.'],
+        'reverb_app_secret' => ['pass' => 'REVERB_APP_SECRET is long enough.', 'fix' => 'Put a random text of at least :length characters in REVERB_APP_SECRET.'],
+        'live_key' => ['pass' => 'REVERB_APP_KEY is long enough.', 'fix' => 'Put a random text of at least :length characters in REVERB_APP_KEY, and the same in the app.'],
+        'database_password' => ['pass' => 'The password of the database is long enough.', 'fix' => 'Give the database a random password of at least :length characters and put it in DB_PASSWORD.'],
+        'secrets_differ' => ['pass' => 'All secrets differ from each other.', 'fix' => 'These hold the same text: :names. Make a new random one for each.'],
+
+        'mailer' => ['pass' => 'Emails go to a mail service.', 'fix' => 'Choose a mail service and set MAIL_MAILER. Now emails are not sent, or can end up in a file, so nobody can sign up safely.'],
+        'mail_host' => ['pass' => 'The mail service is not a test program on this computer.', 'fix' => 'MAIL_HOST is this computer. Fill in the address of the mail service, unless a real mail program runs here.'],
+        'mail_from' => ['pass' => 'Emails have a real sender.', 'fix' => 'Set MAIL_FROM_ADDRESS to an address of your own domain.'],
+
+        'broadcasting' => ['pass' => 'Live updates are on.', 'fix' => 'Set BROADCAST_CONNECTION=reverb in .env.'],
+        'live_scheme' => ['pass' => 'This server reaches live updates on a safe way.', 'fix' => 'Set REVERB_SCHEME=https, because REVERB_HOST is not this computer.'],
+        'live_events' => ['pass' => 'Phones can only listen to live updates.', 'fix' => 'Set accept_client_events_from to "none" in config/reverb.php, or people can send each other anything.'],
+        'live_origins_open' => ['pass' => 'Live updates accept a connection from anywhere, as phones need. Each channel asks who is listening.'],
+        'live_origins_limited' => ['pass' => 'Live updates accept only the origins in config/reverb.php. Try on a real iPhone and Android phone that they connect.'],
+        'live_limit' => ['pass' => 'A connection that sends too much is ended.', 'fix' => 'Remove REVERB_APP_RATE_LIMITING_ENABLED from .env.'],
+        'live_connections' => ['pass' => 'Live updates take up to :most connections, which PHP can hold.', 'fix' => 'Live updates are set to :most connections. Install the PHP extension "uv" first, or set REVERB_APP_MAX_CONNECTIONS to 900.'],
+        'live_door' => ['pass' => 'Live updates listen only where the settings say, not on every network.', 'fix' => 'Live updates listen on every network. Set REVERB_SERVER_HOST=127.0.0.1 when the proxy runs on this computer, or close the port in the firewall.'],
+        'live_answers' => ['pass' => 'Something answers where live updates should be.', 'fix' => 'Nothing answers at REVERB_HOST and REVERB_PORT. Start "php artisan reverb:start" as a service, and look at those two settings.'],
+
+        'php_extensions' => ['pass' => 'PHP has every extension that Fanvoy needs.', 'fix' => 'Install these PHP extensions: :names.'],
+        'php_upload' => ['pass' => 'PHP takes the largest video.', 'fix' => 'Set upload_max_filesize in PHP to more than :needed MB, as in php/fanvoy.ini.'],
+        'php_post' => ['pass' => 'PHP takes a whole form with a video.', 'fix' => 'Set post_max_size in PHP to at least :needed MB, as in php/fanvoy.ini.'],
+        'php_memory' => ['pass' => 'PHP has enough memory for large photos.', 'fix' => 'Set memory_limit in PHP to at least :needed MB, as in php/fanvoy.ini.'],
+        'php_traces' => ['pass' => 'Logs of errors leave out what people sent.', 'fix' => 'Set zend.exception_ignore_args=On in PHP, as in php/fanvoy.ini, or logs can hold passwords and messages.'],
+        'password_rounds' => ['pass' => 'Passwords are stored in a strong way (:rounds rounds).', 'fix' => 'BCRYPT_ROUNDS is :rounds. Use a number from 10 to 15, and 12 if you are not sure.'],
+        'password_time' => ['pass' => 'Checking a password takes :milliseconds ms here.', 'fix' => 'Checking a password takes :milliseconds ms here and should take :least to :most. Each step of BCRYPT_ROUNDS (now :rounds) doubles it.'],
+
+        'folders' => ['pass' => 'The server can write in its folders.', 'fix' => 'Let the user of the web server write in: :names.'],
+        'disk' => ['pass' => 'The disk has :free MB free.', 'fix' => 'The disk has only :free MB free. Below :least MB nobody can send photos and videos.'],
+        'supabase' => ['pass' => 'The lines for Supabase are all filled in or all empty.', 'fix' => 'Supabase is off because these lines in .env are empty: :names. Fill them in, or empty all of them.'],
+        'supabase_works' => ['pass' => 'Files were moved to Supabase without trouble the last time.', 'fix' => 'Moving files to Supabase does not work. Run "php artisan fanvoy:storage-check" for the reason.'],
+
+        'database_kind' => ['pass' => 'The database is PostgreSQL.', 'fix' => 'Set DB_CONNECTION=pgsql in .env. Fanvoy works with nothing else.'],
+        'database_encrypted' => ['pass' => 'Nobody can listen in between this server and the database.', 'fix' => 'The database is on another computer. Set DB_SSLMODE=verify-full in .env, or "require" if the host offers no more.'],
+        'cache' => ['pass' => 'Limits are remembered between requests.', 'fix' => 'Set CACHE_STORE=database in .env, or limits on guessing passwords do not work.'],
+        'queue' => ['pass' => 'Slow work waits for the worker.', 'fix' => 'Set QUEUE_CONNECTION=database in .env.'],
+        'database' => ['pass' => 'The database answers.', 'fix' => 'The database does not answer. Look at the DB_ lines in .env and whether PostgreSQL runs.'],
+        'migrations' => ['pass' => 'The tables of the database are up to date.', 'fix' => 'Tables are missing or old (:count steps). Run "php artisan migrate --force".'],
+        'scheduler' => ['pass' => 'The scheduler ran in the last minutes.', 'fix' => 'The scheduler does not run, so nothing is erased in time. Start "php artisan schedule:work" as a service.'],
+        'queue_worker' => ['pass' => 'No work is left waiting.', 'fix' => 'Work has been waiting for more than :minutes minutes. Start "php artisan queue:work" as a service.'],
+        'queue_failed' => ['pass' => 'No work has failed.', 'fix' => 'Work that failed: :count. Look with "php artisan queue:failed".'],
+        'demo_concerts' => ['pass' => 'There are no made-up concerts.', 'fix' => 'Made-up concerts in the database: :count. Begin with an empty database.'],
+        'test_accounts' => ['pass' => 'There are no accounts with an example address.', 'fix' => 'Accounts with an example address: :count. Begin with an empty database, or remove them.'],
+        'owner' => ['pass' => 'Someone can sign in to the admin website as owner.', 'fix' => 'Nobody can manage the admin website yet. Run "php artisan fanvoy:invite-admin" with your email address.'],
+
+        'account_deletion' => ['pass' => 'People can delete their own account.', 'fix' => 'People cannot delete their own account. Both app stores ask for it. The owner decides, see section 9 of docs/GOING-LIVE.md.'],
+        'identity' => ['pass' => 'A company for the age and identity check is set.', 'fix' => 'Nobody checks ages or identities. An age is only what a person types in, and nobody can become verified.'],
+        'push' => ['pass' => 'Notifications are on.', 'fix' => 'Notifications are off. Set up push in the Expo project, then set EXPO_PUSH_ENABLED=true.'],
+        'push_token' => ['pass' => 'Expo knows that notifications come from this server.', 'fix' => 'Set EXPO_ACCESS_TOKEN, so that nobody else can send notifications in the name of Fanvoy.'],
+        'providers' => ['pass' => 'Signing in with Google or Apple is set up.', 'fix' => 'Signing in with Google and Apple is off. People can use an email address and a password.'],
+    ],
+];

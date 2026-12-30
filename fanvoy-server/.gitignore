@@ -1,0 +1,37 @@
+# Secrets
+.env
+.env.*
+!.env.example
+/auth.json
+/storage/*.key
+
+# Logs, photos of people and other files made while running
+*.log
+/storage/app/private/*
+!/storage/app/private/.gitignore
+/storage/app/public/*
+!/storage/app/public/.gitignore
+/storage/framework/fanvoy-running.json
+/storage/pail
+/public/storage
+
+# Installed or generated
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/fonts-manifest.dev.json
+/.phpunit.cache
+.phpunit.result.cache
+_ide_helper.php
+
+# Editors and systems
+.DS_Store
+Thumbs.db
+.phpactor.json
+/.codex
+/.cursor/
+/.idea
+/.nova
+/.vscode
+/.zed

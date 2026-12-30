@@ -1,0 +1,42 @@
+# Made by deploy/apply-settings.sh. Changes here are lost.
+[Unit]
+Description=Fanvoy: live updates (Reverb)
+After=network-online.target postgresql.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+User=fanvoy
+Group=fanvoy
+WorkingDirectory=@ROOT@/current/fanvoy-server
+ExecStart=/usr/bin/php artisan reverb:start
+Restart=always
+RestartSec=5
+TimeoutStopSec=20
+# One open file for each phone. More than 1000 phones also need the PHP extension "uv", see docs/GOING-LIVE.md.
+LimitNOFILE=10000
+ReadWritePaths=@SHARED@/storage
+# What it may not do. If it does not start after a change here: systemd-analyze security, and journalctl -u with its name.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectControlGroups=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

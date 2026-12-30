@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Stands in for the real restic in run.sh, so that no package and no storage is needed. It encrypts nothing.
+set -euo pipefail
+store=$RESTIC_REPOSITORY
+[[ ${#RESTIC_PASSWORD} -ge 32 ]] || exit 1
+words=()
+while (( $# )); do case $1 in --tag|--host|--exclude|--group-by|--keep-within|--target) [[ $1 != --target ]] || target=$2; shift 2 ;; --*) shift ;; *) words+=("$1"); shift ;; esac; done
+case ${words[0]} in
+  init) mkdir -p "$store"; [[ ! -e $store/config ]]; : > "$store/config" ;;
+  cat) [[ -e $store/config ]] ;;
+  backup) rm -rf "$store/newest"; mkdir -p "$store/newest"; for path in "${words[@]:1}"; do mkdir -p "$store/newest$(dirname "$path")"; cp -R "$path" "$store/newest$path"; done ;;
+  dump) cat "$store/newest${words[2]}" ;;
+  restore) cp -R "$store/newest${words[1]#*:}/." "$target/" ;;
+  forget|check|snapshots) ;;
+  *) echo "the stand-in does not know ${words[0]}" >&2; exit 1 ;;
+esac

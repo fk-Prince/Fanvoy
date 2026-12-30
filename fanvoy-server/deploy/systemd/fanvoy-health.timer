@@ -1,0 +1,10 @@
+# Made by deploy/apply-settings.sh. Changes here are lost.
+[Unit]
+Description=Fanvoy: look every minute whether everything runs
+
+[Timer]
+OnCalendar=*-*-* *:*:00
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

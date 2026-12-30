@@ -1,0 +1,252 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'title' => 'Fanvoy moderation',
+    'skip' => 'Skip to the content',
+    'sign_out' => 'Sign out',
+    'back' => 'Back',
+    'nav' => ['label' => 'Main', 'reports' => 'Reports', 'concerts' => 'Concerts', 'suspended' => 'Suspended people', 'log' => 'Log'],
+    'gone' => 'No longer there',
+    'former_moderator' => 'A former moderator',
+
+    'sign_in' => [
+        'title' => 'Sign in',
+        'hint' => 'These pages are for moderators only.',
+        'email' => 'Email',
+        'password' => 'Password',
+        'button' => 'Sign in',
+        'missing' => 'Enter your email and your password.',
+        'wrong' => 'The email or the password is not right.',
+        'throttled' => 'Too many tries. Wait a few minutes, then try again.',
+    ],
+
+    'command' => [
+        'password' => 'Choose a password (at least :length characters, without letters like é; it stays hidden while you type)',
+        'repeat' => 'Type it again',
+        'done' => 'The moderator can now sign in at /admin.',
+        'invalid' => 'That is not a valid email or name.',
+        'exists' => 'There is already a moderator with this email.',
+        'length' => 'The password must have at least :shortest characters and fit in :longest bytes.',
+        'common' => 'That password is too easy to guess. Choose another one.',
+        'different' => 'The two passwords are not the same.',
+        'invite' => [
+            'done' => ':email can now make an account on the admin website, as :role. This link works once, for :days days:',
+            'hint' => 'Only give it to that person. Making another link for the same address ends this one.',
+            'invalid' => 'That is not a valid email address. The role is owner or moderator.',
+            'exists' => 'There is already an admin with this address. If they forgot the password, use scripts\\reset-admin-password.cmd.',
+            'not_ready' => 'The database is not up to date yet. Use scripts\\stop.cmd and then scripts\\start.cmd, and try again.',
+            'note' => 'Invited with the command on the server',
+        ],
+        'reset' => [
+            'done' => ':email can now log in with the new password. Everyone who was logged in with the old one is logged out.',
+            'unknown' => 'There is no admin with this address.',
+            'deactivated' => 'This admin was deactivated. Another owner can activate them again on the website. If there is none, use scripts\\invite-admin.cmd with another address.',
+        ],
+    ],
+    'roles' => ['owner' => 'owner', 'moderator' => 'moderator'],
+
+    'statuses' => ['received' => 'New', 'reviewing' => 'In review', 'closed' => 'Closed'],
+    'types' => ['user' => 'Person', 'group' => 'Group', 'message' => 'Message', 'concert' => 'Concert', 'app' => 'The app', 'admin' => 'Admin', 'invitation' => 'Invitation'],
+    'message_from' => 'Message from :name',
+    'reasons' => [
+        'harassment' => 'Harassment, threats or hate',
+        'scam' => 'Asking for money or selling tickets',
+        'fake' => 'Fake profile or pretending to be someone',
+        'underage' => 'May be under 18',
+        'unsafe' => 'Unsafe behavior',
+        'spam' => 'Spam or advertising',
+        'other' => 'Something else',
+    ],
+    'concert_reasons' => [
+        'fake' => 'This concert isn’t real',
+        'other' => 'The date, place or link is wrong',
+        'scam' => 'Someone is trying to get money',
+        'unsafe' => 'It could put people in danger',
+    ],
+    'app_reasons' => ['other' => 'Something doesn’t work or looks wrong', 'unsafe' => 'Something in the app feels unsafe'],
+
+    'reports' => [
+        'title' => 'Reports',
+        'filter' => 'Status',
+        'empty' => ['received' => 'No new reports.', 'reviewing' => 'Nothing is in review.', 'closed' => 'No reports have been closed yet.'],
+        'count' => '1 report|:count reports',
+        'people' => 'from 1 person|from :count different people',
+        'newest' => 'Newest:',
+        'erased_on' => 'Some of the text will be erased on',
+    ],
+
+    'report' => [
+        'actions' => 'What do you want to do?',
+        'reports' => 'What people reported',
+        'erased_on' => 'An account in this report was deleted. What that person wrote here will be erased on',
+        'erased_details' => 'The details were erased, because the person who reported this deleted their account.',
+        'erased' => 'Some of this was erased, because an account was deleted.',
+        'erased_text' => 'Erased, because this account was deleted.',
+        'no_details' => 'No details were given.',
+        'evidence' => 'What was there at that moment',
+        'evidence_unreadable' => 'This record cannot be read. The server’s key may have changed.',
+        'photo' => 'Their photo now',
+        'show_media' => ['photo' => 'Show the reported photo', 'video' => 'Show the reported video'],
+        'media' => ['photo' => 'The reported photo', 'video' => 'The reported video', 'still' => 'The still picture of the reported video'],
+        'still_hint' => 'This is the still picture that members see in the chat before the video plays. The sender’s app chose it, so it can show something else than the video.',
+        'media_hint' => 'This is hidden at first because it can be disturbing.',
+        'media_gone' => 'The file is no longer there.',
+        'suspended' => 'This person is suspended.',
+        'organizer_suspended' => 'This organizer is suspended.',
+        'organizer_renamed' => 'This organizer is called :name now.',
+        'person_reports' => 'See the reports about :name',
+        'check_concert' => 'Open the concert to check it',
+        'decisions' => 'Past decisions',
+        'no_decisions' => 'Nothing has been decided yet.',
+    ],
+
+    'evidence' => [
+        'name' => 'Name', 'about' => 'About', 'home' => 'Home', 'age' => 'Age on the account', 'sent' => 'Sent',
+        'groupName' => 'Group', 'concert' => 'Concert', 'organizer' => 'Organizer then', 'members' => 'Members then',
+        'place' => 'Place', 'startsAt' => 'Local date and time', 'link' => 'Link',
+        'chat' => 'The message and what was said around it',
+        'media' => ['photo' => 'Photo', 'video' => 'Video'],
+        'reported' => 'Reported message',
+    ],
+
+    'concerts' => [
+        'title' => 'Concerts to check',
+        'intro' => 'Fans added these concerts, and nobody has checked them yet. Confirmed ones come back here when several people report them. Reported ones come first.',
+        'empty' => 'Every concert has been checked.',
+        'search' => 'Find any upcoming concert',
+        'search_hint' => 'Artist, concert, venue or city',
+        'search_button' => 'Search',
+        'results' => 'Upcoming concerts for “:text”',
+        'no_results' => 'No upcoming concert matches this.',
+        'all' => 'Back to the concerts to check',
+        'open_reports' => '1 open report|:count open reports',
+        'past' => 'Already over',
+    ],
+
+    'concert' => [
+        'artists' => 'Artists',
+        'venue' => 'Venue',
+        'city' => 'City',
+        'starts' => 'Starts',
+        'ends' => 'Ends',
+        'zone' => 'Local time, :zone',
+        'link' => 'Official link',
+        'link_hint' => 'Opens :host in a new tab. It is a site outside Fanvoy, so do not sign in or pay there.',
+        'link_bad' => 'This address looks unusual, so it cannot be opened from here.',
+        'map' => 'See the pin on the map',
+        'map_hint' => 'Opens OpenStreetMap in a new tab.',
+        'status' => 'Status',
+        'states' => [
+            'unchecked' => 'Added by a fan, not checked yet', 'checked' => 'Checked', 'removed' => 'Removed as fake',
+            'scheduled' => 'Going ahead', 'postponed' => 'Postponed', 'cancelled' => 'Cancelled', 'finished' => 'Over',
+        ],
+        'interest' => 'Who is involved',
+        'plans' => '1 person has a plan|:count people have a plan',
+        'groups' => '1 group|:count groups',
+        'reports' => 'Read the reports',
+        'nothing' => 'Nothing can be changed about this concert any more.',
+    ],
+
+    'suspended' => [
+        'title' => 'Suspended people',
+        'intro' => 'They are signed out and cannot use the app. To suspend someone, open a report about them.',
+        'empty' => 'Nobody is suspended.',
+        'since' => 'Since',
+        'deleted_title' => 'Deleted accounts',
+        'same_person' => 'One person. Names in reports: :names. Lifting the suspension lifts it for all of them.',
+        'deleted_intro' => 'These people deleted their account while they were suspended. They cannot make a new one with the same email, Google or Apple sign-in. Who they were is not kept.',
+    ],
+
+    'log' => ['title' => 'Log', 'intro' => 'Every decision, newest first.', 'empty' => 'Nothing has been decided yet.', 'reason' => 'Reason:'],
+
+    'confirm' => [
+        'reason' => 'Reason',
+        'reason_hint' => 'A short sentence for the log. Only moderators see it.',
+        'reason_missing' => 'Write a reason of 3 to 500 characters.',
+        'cancel' => 'Go back',
+        'too_late' => 'Nothing was changed. Someone may have decided this already.',
+        'other_person' => 'Nobody was suspended, because it was not clear who you meant. Choose the person on this page again.',
+        'changed' => 'Nothing was decided, because the concert is no longer as you saw it. Check it again as it is now.',
+    ],
+
+    // open: the button that leads to the page. title, body, button: the page itself. done: after it. log: in the log.
+    'actions' => [
+        'review' => [
+            'open' => 'Take into review', 'title' => 'Take these reports into review?',
+            'body' => 'They move from “New” to “In review”, so other moderators know someone is looking at them. Nobody outside is told.',
+            'button' => 'Take into review', 'done' => 'The reports are in review.', 'log' => 'Took reports into review',
+        ],
+        'close' => [
+            'open' => 'Close the reports', 'title' => 'Close these reports?',
+            'body' => 'Do this when nothing more is needed. The reports stay readable under “Closed”. A report that came in after you opened the page stays open.',
+            'button' => 'Close the reports', 'done' => 'The reports are closed.', 'log' => 'Closed reports',
+        ],
+        'suspend' => [
+            'open' => 'Suspend :name', 'title' => 'Suspend :name?',
+            'body' => 'They are signed out on every device, leave all their groups, and cannot use the app until a moderator lifts this. They do not get your reason. The reports stay open until you close them.',
+            'button' => 'Suspend', 'done' => 'The person is suspended.', 'log' => 'Suspended a person',
+        ],
+        'suspend_deleted' => [
+            'open' => 'Suspend this deleted person', 'title' => 'Suspend this deleted person?',
+            'body' => 'They deleted their account. They will not be able to make a new one with the same email, Google or Apple sign-in, and if they already did, that account is suspended now. This lasts until a moderator lifts it. The reports stay open until you close them.',
+            'button' => 'Suspend', 'done' => 'The person is suspended.', 'log' => 'Suspended a person who deleted the account',
+        ],
+        'lift' => [
+            'open' => 'Lift the suspension', 'title' => 'Lift the suspension of :name?',
+            'body' => 'They can sign in again. Their old groups do not come back by themselves.',
+            'button' => 'Lift the suspension', 'done' => 'The person can use the app again.', 'log' => 'Lifted a suspension',
+        ],
+        'lift_deleted' => [
+            'open' => 'Allow a new account', 'title' => 'Allow :name to make a new account?',
+            'body' => 'They can sign up again with the same email, Google or Apple sign-in. The old account does not come back. They are not told.',
+            'button' => 'Allow a new account', 'done' => 'This person can sign up again.', 'log' => 'Allowed a new account after a suspension',
+        ],
+        'delete_message' => [
+            'open' => 'Delete the message', 'title' => 'Delete this message?',
+            'body' => 'It disappears from the group chat for everyone and cannot be brought back. What the reports show stays, also a photo or video.',
+            'button' => 'Delete the message', 'done' => 'The message is deleted.', 'log' => 'Deleted a message',
+        ],
+        'concert_confirm' => [
+            'open' => 'Confirm it is real', 'title' => 'Confirm :name?',
+            'body' => 'Do this after you have checked the artist, place, date and time on the official page. The app stops showing it as unchecked, the fan can no longer change it, and its reports are closed.',
+            'button' => 'Confirm the concert', 'done' => 'The concert is confirmed.', 'log' => 'Confirmed a concert',
+        ],
+        'concert_clear' => [
+            'open' => 'Close its reports only', 'title' => 'Close the reports about :name?',
+            'body' => 'People can join groups for it again. It still shows as unchecked, and it stays in this list.',
+            'button' => 'Close the reports', 'done' => 'The reports are closed. The concert is still unchecked.', 'log' => 'Closed the reports about a concert',
+        ],
+        'concert_remove' => [
+            'open' => 'Remove as fake', 'title' => 'Remove :name as fake?',
+            'body' => 'Everyone with a plan sees it as cancelled and is told, and nobody can join groups for it. Its reports are closed. This cannot be undone here.',
+            'button' => 'Remove the concert', 'done' => 'The concert is removed.', 'log' => 'Removed a concert as fake',
+        ],
+        'concert_postpone' => [
+            'open' => 'Mark as postponed', 'title' => 'Mark :name as postponed?',
+            'body' => 'Do this when the official page says so. Everyone with a plan is told. Groups stay open.',
+            'button' => 'Mark as postponed', 'done' => 'The concert is marked as postponed.', 'log' => 'Marked a concert as postponed',
+        ],
+        'concert_cancel' => [
+            'open' => 'Mark as cancelled', 'title' => 'Mark :name as cancelled?',
+            'body' => 'Do this when the official page says so. Everyone with a plan is told, and nobody can join groups for it. This cannot be undone here.',
+            'button' => 'Mark as cancelled', 'done' => 'The concert is marked as cancelled.', 'log' => 'Marked a concert as cancelled',
+        ],
+        // Decided on the website. Here they only appear in the log.
+        'invite_admin' => ['log' => 'Invited an admin'],
+        'revoke_invitation' => ['log' => 'Withdrew an invitation'],
+        'accept_invitation' => ['log' => 'Joined with an invitation'],
+        'deactivate_admin' => ['log' => 'Deactivated an admin'],
+        'activate_admin' => ['log' => 'Activated an admin again'],
+    ],
+
+    'pages' => ['label' => 'Pages', 'earlier' => 'Previous page', 'later' => 'Next page', 'where' => 'Page :current of :last'],
+    'errors' => [
+        'title' => 'This did not work',
+        'missing' => 'This page does not exist, or what it showed is gone.',
+        'expired' => 'The page was open for too long. Go back, load it again and try once more.',
+        'other' => 'Something went wrong. Try again in a moment.',
+        'home' => 'Go to the reports',
+    ],
+];

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+>
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+    </source>
+    <php>
+        <env name="APP_ENV" value="testing"/>
+        <env name="ADMIN_SITE_URL" value="http://localhost:3000"/>
+        <env name="APP_MAINTENANCE_DRIVER" value="file"/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="BROADCAST_CONNECTION" value="null"/>
+        <env name="EXPO_PUSH_ENABLED" value="false"/>
+        <env name="CACHE_STORE" value="array"/>
+        <env name="DB_CONNECTION" value="pgsql"/>
+        <!-- Set DB_DATABASE in the shell to use another one; it must start with fanvoy_test. -->
+        <env name="DB_DATABASE" value="fanvoy_test"/>
+        <env name="DB_URL" value=""/>
+        <!-- None: errors made on purpose must not stand among the real ones, which the page Health counts. -->
+        <env name="LOG_CHANNEL" value="null"/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="SUSPENSION_KEY" value="only-for-tests-only-for-tests-only"/>
+        <env name="SUPABASE_S3_ENDPOINT" value=""/>
+        <env name="SUPABASE_S3_REGION" value=""/>
+        <env name="SUPABASE_S3_KEY" value=""/>
+        <env name="SUPABASE_S3_SECRET" value=""/>
+        <env name="SUPABASE_BUCKET" value=""/>
+        <env name="PULSE_ENABLED" value="false"/>
+        <env name="TELESCOPE_ENABLED" value="false"/>
+        <env name="NIGHTWATCH_ENABLED" value="false"/>
+    </php>
+</phpunit>

@@ -1,0 +1,151 @@
+export const groups = {
+  title: 'Group',
+  menu: { title: 'Group options', report: 'Report this group', leave: 'Leave the group' },
+  place: '{{city}}, {{country}}',
+  dateAndTime: '{{date}} at {{time}}',
+
+  status: {
+    forming_one: 'Just forming, with 1 open spot.',
+    forming_other: 'Just forming, with {{count}} open spots.',
+    open_one: 'Open to new members, with 1 open spot.',
+    open_other: 'Open to new members, with {{count}} open spots.',
+    full: 'Full. Every spot is taken.',
+    closed: 'Closed to new members.',
+    paused: 'Not taking new members for now.',
+  },
+
+  concert: {
+    cancelledTitle: 'This concert is cancelled',
+    cancelledMember: 'You can still read this page and the chat. Check your own bookings for refund deadlines.',
+    cancelledOther: 'This group isn’t taking new members.',
+    pastTitle: 'This concert is over',
+    pastBody: 'This group isn’t taking new members.',
+    checkingTitle: 'This concert is being checked',
+    checkingMember: 'Several people reported it, so nobody can join for now. You can still use the chat. Don’t pay for anything or book travel until it’s confirmed.',
+    checkingOther: 'Several people reported it, so nobody can join for now.',
+    unchecked: 'Added by a fan, not checked yet',
+    postponedTitle: 'This concert was postponed',
+    postponedMember: 'The date is now {{date}}, but it may still change. Check that your plan still works, then save it to confirm.',
+    postponedOther: 'The date is now {{date}}, but it may still change.',
+    checkPlan: 'Check my plan',
+  },
+
+  join: {
+    note: 'Note to the organizer (optional)',
+    noteHint: 'For example, how you’re travelling or who you’re most excited to see. Up to {{max}} characters.',
+    ask: 'Ask to join',
+    needProfile: 'Finish your profile to ask',
+    needPlan: 'Add your plan to ask',
+    needPlanBody: 'Groups need to know how you’re travelling. Add your plan for this concert, then ask to join.',
+    needProfileBody: 'Finish your profile first, so the group knows who’s asking.',
+    fullBody: 'There’s no room in this group right now. Other groups for this concert may have space.',
+    closedBody: 'Nobody can join this group anymore. You can look at other groups for this concert.',
+    findOthers: 'Find other groups',
+  },
+  waiting: {
+    requestedTitle: 'Your request is with the organizer',
+    requestedBody: 'You’ll see the answer here. If they accept, the chat opens for you.',
+    waitlistedTitle: 'You’re on the waiting list',
+    waitlistedBody: 'The group is full. The organizer can let you in if a spot opens.',
+    cancel: 'Cancel my request',
+  },
+  declined: {
+    title: 'Your request was declined',
+    body: 'The organizer didn’t accept your request. You can ask another group or start your own.',
+    bodyClosed: 'The organizer didn’t accept your request.',
+  },
+  removed: {
+    title: 'You’re no longer in this group',
+    body: 'The organizer removed you, so its chat is closed to you and you can’t ask to join again. You can still join another group for this concert.',
+    bodyClosed: 'The organizer removed you, so its chat is closed to you.',
+  },
+
+  openChat: 'Open chat',
+
+  meeting: {
+    title: 'Meeting point',
+    locked: 'Meeting details appear here once you’re a member.',
+    none: 'Nobody has set one yet. Pick a place and time so everyone can find each other.',
+    set: 'Set a meeting point',
+    change: 'Change the meeting point',
+    yourTime: '{{date}} at {{time}} where you are now',
+  },
+
+  members: {
+    title: 'Members',
+    you: '{{name}} (you)',
+    organizer: 'Organizer',
+    organizerFrom: 'Organizer, from {{city}}',
+    from: 'From {{city}}',
+    manage: 'Options for {{name}}',
+    pass: 'Make organizer',
+    remove: 'Remove from the group',
+  },
+  passConfirm: {
+    title: 'Make {{name}} the organizer?',
+    message: '{{name}} will answer requests and manage the group. You stay in it as a member.',
+    confirm: 'Make organizer',
+  },
+  removeConfirm: {
+    title: 'Remove {{name}}?',
+    message: '{{name}} loses the chat and the meeting point right away, and can’t ask to join this group again.',
+    confirm: 'Remove',
+  },
+
+  requests: {
+    title: 'Requests to join',
+    none: 'No requests right now. New ones appear here for you to answer.',
+    full: 'The group is full, so you can’t accept anyone right now.',
+    accept: 'Accept',
+    acceptHint: 'Adds {{name}} to the group',
+    decline: 'Decline',
+    declineHint: 'Turns down the request from {{name}}',
+  },
+  declineConfirm: {
+    title: 'Decline {{name}}?',
+    message: '{{name}} will see that the request wasn’t accepted.',
+    confirm: 'Decline',
+  },
+
+  manage: { title: 'Manage the group', edit: 'Edit name and size' },
+  demo: { tag: 'Demo', body: 'See how requests work: a made-up fan asks to join your group.', action: 'Send a demo request' },
+
+  leaveConfirm: {
+    title: 'Leave this group?',
+    member: 'You lose the chat and private details, such as the meeting point, right away.',
+    organizer: 'You lose the chat and private details, such as the meeting point, right away. {{name}} becomes the organizer.',
+    last: 'You’re the only member, so the group closes. You lose the chat and private details right away.',
+    confirm: 'Leave',
+  },
+
+  notFound: {
+    title: 'This group isn’t available',
+    body: 'It may have closed, or you may not have access to it anymore. You can look for another group from a concert.',
+    action: 'Back to concerts',
+  },
+  signIn: { title: 'Log in to see this', body: 'Groups and people are only shown to logged-in fans.', action: 'Log in' },
+
+  person: {
+    title: 'Profile',
+    languages: 'Languages',
+    artists: 'Favorite artists',
+    style: 'Where they like to be at a concert',
+    ownStyle: 'Where you like to be at a concert',
+    verification: 'Identity check',
+    styles: { front: 'Front row', crowd: 'In the crowd', seated: 'Seated and relaxed', back: 'At the back' },
+    verificationStatus: { none: 'Not verified', demo: 'Demo check only, not a real verification', provider: 'ID checked' },
+    own: 'This is how other fans see you.',
+    edit: 'Edit profile',
+    safetyTitle: 'Something not right?',
+    safetyBody: 'Blocking works both ways: you and this person won’t see each other in matches, groups or chat.',
+    report: 'Report this person',
+    block: 'Block this person',
+    notFoundTitle: 'This profile isn’t available',
+    notFoundBody: 'The person may have left, or one of you may have blocked the other.',
+  },
+  blockConfirm: {
+    title: 'Block {{name}}?',
+    message: 'Blocking works both ways: you won’t see each other in matches, groups or chat. If you share a group, you leave it. If you organize that group, {{name}} is removed instead.',
+    confirm: 'Block',
+  },
+} as const;

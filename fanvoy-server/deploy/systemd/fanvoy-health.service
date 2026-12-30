@@ -1,0 +1,12 @@
+# Made by deploy/apply-settings.sh. Changes here are lost.
+[Unit]
+Description=Fanvoy: look every minute whether everything runs
+After=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash @ROOT@/current/fanvoy-server/deploy/health-check.sh
+TimeoutStartSec=2min
+Nice=10
+PrivateTmp=yes
+ProtectHome=read-only

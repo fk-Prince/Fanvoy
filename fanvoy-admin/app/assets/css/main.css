@@ -1,0 +1,173 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Outfit';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/outfit-latin-ext.woff2') format('woff2');
+  unicode-range: U+100-24F, U+2BC, U+2C7, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/outfit-latin.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122;
+}
+
+/* The first color is light, the second dark. Both are the app's own checked values (fanvoy/src/theme/tokens.ts). */
+@theme {
+  --color-*: initial;
+  --color-ground: light-dark(#ffffff, #1c040f);
+  --color-panel: light-dark(#faf3f6, #2e0719);
+  --color-ink: light-dark(#2e0719, #ffffff);
+  --color-soft: light-dark(#6b4457, #ddbecc);
+  --color-line: light-dark(#eadbe2, #4a1d31);
+  --color-outline: light-dark(#9a7386, #a98396);
+  --color-blush: light-dark(#ffe0ec, #47142b);
+  --color-pink: #ff5c9e;
+  --color-pink-strong: light-dark(#f0478b, #ff7db2);
+  --color-data: #f0478b;
+  --color-plum: #2e0719;
+  --color-plum-raised: #4a1d31;
+  --color-plum-soft: #ddbecc;
+  --color-white: #ffffff;
+  --color-good: light-dark(#17653a, #86e0ac);
+  --color-good-soft: light-dark(#e3f4e9, #12351f);
+  --color-warn: light-dark(#7a4a00, #ffcb78);
+  --color-warn-soft: light-dark(#fff1d6, #402a05);
+  --color-stop: light-dark(#b3142b, #ffa3ac);
+  --color-stop-soft: light-dark(#fde7e9, #4d101b);
+  --color-stop-fill: #b3142b;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-sans: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', sans-serif;
+  --font-title: 'Outfit', system-ui, 'Segoe UI', 'Noto Sans', sans-serif;
+
+  --text-*: initial;
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.125rem;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.4375rem;
+  --text-lead: 1.0625rem;
+  --text-lead--line-height: 1.625rem;
+  --text-figure: 1.5rem;
+  --text-figure--line-height: 1.875rem;
+  --text-heading: 1.25rem;
+  --text-heading--line-height: 1.625rem;
+  --text-title: 1.875rem;
+  --text-title--line-height: 2.25rem;
+
+  --radius-*: initial;
+  --radius-field: 0.625rem;
+  --radius-box: 0.875rem;
+  --radius-full: 999px;
+
+  --shadow-*: initial;
+  --shadow-float: 0 18px 40px -12px rgb(28 4 15 / 0.35);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    accent-color: var(--color-data);
+    scrollbar-color: var(--color-outline) transparent;
+  }
+  :root[data-theme='light'] { color-scheme: light; }
+  :root[data-theme='dark'] { color-scheme: dark; }
+
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-text-size-adjust: 100%;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button:not(:disabled), summary, label[for], select { cursor: pointer; }
+  ::selection { background: var(--color-pink); color: var(--color-plum); }
+
+  /* Two rings, so that one of them is always clear: on white, on plum and on pink. */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-ground);
+  }
+  .on-plum :focus-visible {
+    outline-color: var(--color-white);
+    box-shadow: 0 0 0 2px var(--color-plum);
+  }
+}
+
+/* A row of a table can be opened by clicking anywhere on it: the link in it covers the row. */
+@utility covers-row {
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+}
+
+/* Text somebody wrote, with its lines: each line runs in the direction of its own script, and all start at the left. */
+@utility any-script {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+  text-align: left;
+}
+
+/* Quiet blocks while something loads. */
+@utility loading-block {
+  border-radius: 0.375rem;
+  background: var(--color-line);
+  animation: loading 1.4s ease-in-out infinite alternate;
+}
+@keyframes loading {
+  to { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* One of two pictures, for light and for dark. */
+.only-dark { display: none; }
+:root[data-theme='dark'] .only-dark { display: block; }
+:root[data-theme='dark'] .only-light { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .only-dark { display: block; }
+  :root:not([data-theme='light']) .only-light { display: none; }
+}
+
+@utility field {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-field);
+  background: var(--color-ground);
+  color: var(--color-ink);
+  /* Smaller than 16 and iPhones zoom in while typing. */
+  font-size: 1rem;
+  transition: border-color 150ms;
+
+  &:hover { border-color: var(--color-soft); }
+  &:focus-visible { outline-offset: 0; box-shadow: none; }
+  &::placeholder { color: var(--color-soft); }
+  &[aria-invalid='true'] { border-color: var(--color-stop); box-shadow: 0 0 0 1px var(--color-stop); }
+  &:read-only:not(select) { background: var(--color-panel); border-color: var(--color-line); }
+}
+
+/* A shadow cannot be seen on the dark ground, so a line shows where a dialog ends. */
+@utility dark-edge {
+  border: 1px solid light-dark(transparent, var(--color-line));
+}

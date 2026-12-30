@@ -1,0 +1,12 @@
+# Made by deploy/apply-settings.sh. Changes here are lost.
+[Unit]
+Description=Fanvoy: try once a month whether the backup can be restored
+After=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash @ROOT@/current/fanvoy-server/deploy/restore-drill.sh
+TimeoutStartSec=12h
+Nice=10
+PrivateTmp=yes
+ProtectHome=read-only

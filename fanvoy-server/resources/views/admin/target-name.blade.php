@@ -1,0 +1,1 @@
+@if ($type === 'app'){{ __('admin.types.app') }}@elseif ($name === null || $name === ''){{ __("admin.types.{$type}") }}: {{ __('admin.gone') }}@elseif ($type === 'message'){{ __('admin.message_from', ['name' => $name]) }}@else{{ $name }}@endif

@@ -1,0 +1,10 @@
+# Made by deploy/apply-settings.sh. Changes here are lost.
+[Unit]
+Description=Fanvoy: try once a month whether the backup can be restored
+
+[Timer]
+OnCalendar=*-*-05 05:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
